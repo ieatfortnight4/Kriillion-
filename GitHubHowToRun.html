@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>*{box-sizing:border-box}</style></head><body><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>*{box-sizing:border-box}</style></head><body><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>*{box-sizing:border-box}</style></head><body><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -45,7 +45,7 @@
     }
 
     body.abyss-shake {
-      animation: abyssShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.07) both;
+      animation: abyssShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
     @keyframes abyssShake {
@@ -1142,18 +1142,11 @@
     <!-- SCREEN 3: MULTIPLAYER ENTRY -->
     <section id="screen-multi-entry" class="screen glass-card">
       <h2 style="font-size:1.75rem;margin-bottom:6px;">🐋 Multiplayer Ocean Lobby</h2>
-            <p style="color:var(--text-muted);margin-bottom:20px;">Host a room for friends or enter a 5-character room code to join.</p>
-
-      <div class="multi-game-picker" role="group" aria-label="Choose multiplayer game">
-        <button type="button" class="multi-game-option selected" data-multigame="trivia">🌊 Trivia Dive</button>
-        <button type="button" class="multi-game-option" data-multigame="puffer">🐡 Puffer Party</button>
-      </div>
-      <p class="puffer-howto" id="puffer-howto" hidden>Inflate your puffer, then hold to bank points before it bursts. Five rounds decide the winner!</p>
+      <p style="color:var(--text-muted);margin-bottom:20px;">Host a room for friends or enter a 5-character room code to join.</p>
 
       <div class="mode-grid">
         <div style="background:rgba(6,20,38,0.65);border:1px solid rgba(125,211,252,0.24);border-radius:20px;padding:18px;">
           <h3 style="margin-bottom:10px;">⚓ Create a Room</h3>
-                    <div id="mp-trivia-settings">
           <label class="field-label">Questions in 1 Run</label>
           <div class="chip-row" id="mp-count-chips" style="margin-bottom:12px;">
             <button class="chip-btn active" data-val="5">5 Qs</button>
@@ -1162,11 +1155,10 @@
           </div>
 
           <label class="field-label">Time Per Question</label>
-                    <div class="chip-row" id="mp-time-chips" style="margin-bottom:14px;">
+          <div class="chip-row" id="mp-time-chips" style="margin-bottom:14px;">
             <button class="chip-btn" data-val="15">15s</button>
             <button class="chip-btn active" data-val="30">30s</button>
             <button class="chip-btn" data-val="45">45s</button>
-          </div>
           </div>
 
           <button class="primary-btn" id="mp-create-btn">Create Room</button>
@@ -1297,27 +1289,6 @@
       </div>
     </section>
 
-    <!-- Puffer Party multiplayer minigame -->
-    <section id="screen-puffer" class="screen glass-card">
-      <div class="puffer-heading">
-        <span class="puffer-eyebrow">🐡 PUFFER PARTY</span>
-        <h1 id="puffer-round-title">Round 1 / 5</h1>
-        <p id="puffer-status" aria-live="polite">Pump your puffer, then hold to bank your points!</p>
-      </div>
-      <div class="puffer-clock"><span id="puffer-timer">15</span><small>SECONDS</small></div>
-      <div class="puffer-arena">
-        <div id="puffer-fish" class="puffer-fish" aria-label="Your pufferfish">🐡</div>
-        <div class="puffer-meter"><div id="puffer-meter-fill"></div></div>
-        <div class="puffer-meter-label"><span>Inflation</span><strong id="puffer-meter-value">0%</strong></div>
-      </div>
-      <div class="puffer-controls">
-        <button type="button" class="primary-btn" id="puffer-pump-btn">💨 Pump!</button>
-        <button type="button" class="secondary-btn" id="puffer-hold-btn">✋ Hold &amp; bank</button>
-      </div>
-      <div class="puffer-scoreboard" id="puffer-scoreboard" aria-live="polite"></div>
-      <p class="puffer-footnote">Higher inflation earns more points—but push too far and your puffer pops!</p>
-    </section>
-
     <!-- SCREEN 6: FINAL RANKING & PODIUM -->
     <section id="screen-results" class="screen glass-card">
       <div class="title-hero" style="margin-bottom:10px;">
@@ -1343,13 +1314,22 @@
 
   <div id="toast">Copied!</div>
 
+  <button id="fomo-frog-button" type="button" aria-label="Open the FOMO Frog code box">🐸 <span>FOMO Frog</span></button>
+  <div id="frog-code-modal" role="dialog" aria-modal="true" aria-labelledby="frog-code-title" hidden>
+    <form id="frog-code-form" class="frog-code-card" autocomplete="off">
+      <button id="frog-code-close" class="frog-code-close" type="button" aria-label="Close">×</button>
+      <div class="frog-code-icon" aria-hidden="true">🐸</div>
+      <h2 id="frog-code-title">Frog of Missing Out</h2>
+      <p>Enter the secret code for a rare answer on this question.</p>
+      <label class="field-label" for="frog-code-input">Secret Code</label>
+      <input id="frog-code-input" class="text-input" type="text" maxlength="24" placeholder="Enter code" autocapitalize="characters" spellcheck="false" />
+      <div id="frog-code-message" aria-live="polite"></div>
+      <button class="primary-btn" type="submit">Claim an Ultra 🐸</button>
+    </form>
+  </div>
+
   <script>
     const APPS_SCRIPT_AI_URL = 'https://script.google.com/macros/s/AKfycbzjFc1YMdoRMB-UTX686OsVDKHqvec8lHAY4mT9D1J-rXC1BYu2DqZmkJELlQ51yiMgjg/exec';
-    // API tokens placed in a public HTML file are visible to visitors. Use a private
-    // server-side proxy for any publicly shared deployment.
-    const HF_TOKEN = '';
-    const HF_MODEL = 'Qwen/Qwen2.5-7B-Instruct';
-    const GROQ_API_KEY = '';
 
     const AVATARS = [
       { emoji: '🐬', name: 'Dolphin' },
@@ -1919,7 +1899,7 @@
         2: 'rgba(52, 211, 153, ',
         3: 'rgba(56, 189, 248, ',
         4: 'rgba(192, 132, 252, ',
-        5: 'rgba(251, 99, 36, '
+        5: 'rgba(251, 191, 36, '
       };
       activeTierTint = colors[tier] || 'rgba(224, 242, 254, ';
 
@@ -2081,13 +2061,7 @@
       hostRole: 'player',
       connections: [],
       hostConn: null,
-            players: {},
-      multiGame: 'trivia',
-      pufferRound: 1,
-      pufferRoundActive: false,
-      pufferDeadline: 0,
-      pufferTimerInterval: null,
-      pufferNextTimeout: null
+      players: {}
     };
 
     const TIER_META = {
@@ -2168,17 +2142,7 @@
     bindChipGroup('sp-count-chips', val => { state.questionCount = val; });
     bindChipGroup('sp-time-chips', val => { state.timeLimit = val; });
     bindChipGroup('mp-count-chips', val => { state.questionCount = val; });
-        bindChipGroup('mp-time-chips', val => { state.timeLimit = val; });
-
-    document.querySelectorAll('[data-multigame]').forEach(button => {
-      button.addEventListener('click', () => {
-        state.multiGame = button.dataset.multigame;
-        document.querySelectorAll('[data-multigame]').forEach(option => option.classList.toggle('selected', option === button));
-        document.getElementById('puffer-howto').hidden = state.multiGame !== 'puffer';
-        document.getElementById('mp-trivia-settings').hidden = state.multiGame === 'puffer';
-        document.getElementById('mp-create-btn').textContent = state.multiGame === 'puffer' ? 'Create Puffer Party' : 'Create Room';
-      });
-    });
+    bindChipGroup('mp-time-chips', val => { state.timeLimit = val; });
 
     document.getElementById('sound-toggle-btn').addEventListener('click', (e) => {
       soundEnabled = !soundEnabled;
@@ -2191,11 +2155,8 @@
       clearInterval(state.timerInterval);
       clearTimeout(state.autoAdvanceTimeout);
       clearTimeout(state.revealCapTimeout);
-            clearInterval(state.revealCountdownInterval);
+      clearInterval(state.revealCountdownInterval);
       clearInterval(state.startCountdownInterval);
-      clearInterval(state.pufferTimerInterval);
-      clearTimeout(state.pufferNextTimeout);
-      state.pufferRoundActive = false;
       state.startingGame = false;
       const sb = document.getElementById('lobby-start-btn'); if (sb) sb.disabled = false;
       hideStartCountdown();
@@ -2262,118 +2223,6 @@
 
     const aiAnswerCache = new Map();
 
-    async function evaluateWithHuggingFace(questionObj, rawInput) {
-      if (!HF_TOKEN || !state.aiQuestionActive) return null;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-      try {
-        const response = await fetch('https://router.huggingface.co/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${HF_TOKEN}`
-          },
-          body: JSON.stringify({
-            model: HF_MODEL,
-            temperature: 0,
-            max_tokens: 160,
-            messages: [
-              {
-                role: 'system',
-                content: 'Grade the answer as a genuine English answer to the question, including valid answers not listed in the examples. Assign rarity tier 1-7 using the examples; 6 is Mythic and 7 is Ultra. Return only a JSON object: valid (boolean), tier (integer 0-7), matched (canonical answer).'
-              },
-              {
-                role: 'user',
-                content: JSON.stringify({ category: questionObj.category, question: questionObj.prompt, answer: rawInput.trim(), answerTiers: questionObj.answers })
-              }
-            ]
-          }),
-          signal: controller.signal
-        });
-        if (!response.ok) throw new Error(`Hugging Face returned HTTP ${response.status}`);
-        const payload = await response.json();
-        let result = payload.choices && payload.choices[0] && payload.choices[0].message.content;
-        if (typeof result === 'string') {
-          result = result.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '');
-          result = JSON.parse(result);
-        }
-        if (!result || typeof result !== 'object' || !state.aiQuestionActive) return null;
-        const tier = result.valid === false
-          ? 0
-          : Math.max(0, Math.min(7, Math.trunc(Number(result.tier) || 0)));
-        return {
-          tier,
-          points: tier,
-          matched: tier ? String(result.matched || rawInput.trim()) : rawInput.trim(),
-          source: 'huggingface'
-        };
-      } catch (error) {
-        console.warn('Hugging Face fallback unavailable:', error);
-        return null;
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    }
-
-    async function evaluateWithFallbacks(questionObj, rawInput) {
-      const huggingFaceResult = await evaluateWithHuggingFace(questionObj, rawInput);
-      if (huggingFaceResult && huggingFaceResult.tier > 0) return huggingFaceResult;
-      if (!state.aiQuestionActive) return null;
-      const groqResult = await evaluateWithGroq(questionObj, rawInput);
-      return groqResult && groqResult.tier > 0 ? groqResult : null;
-    }
-
-    async function evaluateWithGroq(questionObj, rawInput) {
-      if (!GROQ_API_KEY || !state.aiQuestionActive) return null;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-      try {
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${GROQ_API_KEY}`
-          },
-          body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
-            temperature: 0,
-            response_format: { type: 'json_object' },
-            messages: [
-              {
-                role: 'system',
-                content: 'Grade the answer as a genuine English answer to the question. Use tiers 1-7 according to the provided examples; tier 6 is Mythic and tier 7 is Ultra. Do not reject a valid answer just because it is not listed. Return only JSON with valid (boolean), tier (integer 0-7), and matched (canonical answer).'
-              },
-              {
-                role: 'user',
-                content: JSON.stringify({ category: questionObj.category, question: questionObj.prompt, answer: rawInput.trim(), answerTiers: questionObj.answers })
-              }
-            ]
-          }),
-          signal: controller.signal
-        });
-        if (!response.ok) throw new Error(`Groq returned HTTP ${response.status}`);
-        const payload = await response.json();
-        let result = payload.choices && payload.choices[0] && payload.choices[0].message.content;
-        if (typeof result === 'string') {
-          result = result.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-          result = JSON.parse(result);
-        }
-        if (!result || typeof result !== 'object' || !state.aiQuestionActive) return null;
-        const tier = result.valid === false ? 0 : Math.max(0, Math.min(7, Math.trunc(Number(result.tier) || 0)));
-        return {
-          tier,
-          points: tier,
-          matched: tier ? String(result.matched || rawInput.trim()) : rawInput.trim(),
-          source: 'groq'
-        };
-      } catch (error) {
-        console.warn('Groq fallback unavailable:', error);
-        return null;
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    }
-
     function setAIQuestionActive(active) {
       state.aiQuestionActive = active;
       if (!active && state.aiRequestController) {
@@ -2383,114 +2232,67 @@
     }
 
     async function evaluateAnswerWithAI(questionObj, rawInput) {
-      const localFallback = () => ({ ...evaluateAnswer(questionObj, rawInput), source: 'local' });
-      const normalizedInput = normalizePhrase(rawInput);
-      if (!normalizedInput) return { tier: 0, points: 0, matched: '', source: 'local' };
-      if (!state.aiQuestionActive) return { tier: 0, points: 0, matched: '', source: 'inactive' };
+      const localResult = evaluateAnswer(questionObj, rawInput);
+      if (localResult.tier > 0) return { ...localResult, source: 'local' };
+      if (!state.aiQuestionActive) return { ...localResult, source: 'inactive' };
+      if (!APPS_SCRIPT_AI_URL) return { ...localResult, source: 'offline' };
 
-      const cacheKey = `${questionObj.category}|${normalizePhrase(questionObj.prompt)}|${normalizedInput}`;
+      const cacheKey = `${questionObj.category}|${normalizePhrase(rawInput)}`;
       if (aiAnswerCache.has(cacheKey)) return { ...aiAnswerCache.get(cacheKey) };
 
-      const controller = new AbortController();
-      state.aiRequestController = controller;
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-      const rarityScale = [
-        { tier: 1, name: 'Common', guidance: 'Very familiar, frequently given answers.' },
-        { tier: 2, name: 'Uncommon', guidance: 'Recognizable, but less likely first answers.' },
-        { tier: 3, name: 'Rare', guidance: 'Specific answers that most players know less readily.' },
-        { tier: 4, name: 'Deep Cut', guidance: 'Specialized or notably obscure but valid answers.' },
-        { tier: 5, name: 'One in Krillion', guidance: 'Highly unusual, precise, valid answers.' },
-        { tier: 6, name: 'Mythic', guidance: 'Exceptionally obscure, legitimate answers; award this tier when warranted.' },
-        { tier: 7, name: 'Ultra', guidance: 'The rarest legitimate, highly specific answers; do not cap grading at tier 5.' }
-      ];
+      const url = new URL(APPS_SCRIPT_AI_URL);
+      url.searchParams.set('category', questionObj.category);
+      url.searchParams.set('prompt', questionObj.prompt);
+      url.searchParams.set('answer', rawInput.trim());
 
-      try {
-        const response = await fetch(APPS_SCRIPT_AI_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            category: questionObj.category,
-            question: questionObj.prompt,
-            prompt: questionObj.prompt,
-            answer: rawInput.trim(),
-            answers: questionObj.answers,
-            answerTiers: questionObj.answers,
-            rarityScale,
-            gradingInstructions: 'Judge whether the answer is a genuine English answer to the question, including valid answers not listed in the examples. Assign its best-fit rarity from 1 through 7 using rarityScale. Mythic is tier 6 and Ultra is tier 7; use both for exceptionally obscure but correct answers, never cap a valid answer at tier 5. Do not award a high tier just because an answer is long or unusual. Return JSON with valid (boolean), tier (integer 0-7), rarity (tier name), and matched (canonical answer).'
-          }),
-          signal: controller.signal
-        });
-        if (!response.ok) throw new Error(`AI checker returned HTTP ${response.status}`);
+      // Apps Script can be slow to wake up, so retry once before reporting it offline.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (!state.aiQuestionActive) return { tier: 0, points: 0, matched: rawInput.trim(), source: 'inactive' };
+        const controller = new AbortController();
+        state.aiRequestController = controller;
+        const timeout = setTimeout(() => controller.abort(), 6000);
+        try {
+          const resp = await fetch(url.toString(), {
+            method: 'GET', redirect: 'follow', cache: 'no-store',
+            headers: { Accept: 'application/json' }, signal: controller.signal
+          });
+          if (!resp.ok) throw new Error(`AI service returned HTTP ${resp.status}`);
 
-        let result = await response.json();
-        result = result && (result.result || result.data || result);
-        if (typeof result === 'string') {
-          const jsonText = result.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-          result = JSON.parse(jsonText);
-        }
-        if (!result || typeof result !== 'object') throw new Error('AI checker returned an invalid response');
-        if (!state.aiQuestionActive) return { tier: 0, points: 0, matched: '', source: 'inactive' };
+          let data = await resp.json();
+          if (data && typeof data.result === 'string') {
+            try { data = JSON.parse(data.result); } catch (e) {}
+          }
+          if (data && data.data && typeof data.data === 'object') data = data.data;
+          if (!data || typeof data !== 'object' || data.error || data.source === 'ai-error') {
+            throw new Error((data && data.error) || 'AI service returned an invalid response');
+          }
 
-        const tierNames = {
-          common: 1, uncommon: 2, rare: 3, 'deep cut': 4,
-          'one in krillion': 5, mythic: 6, ultra: 7
-        };
-        const explicitRejection = result.valid === false || String(result.valid).toLowerCase() === 'false' ||
-          result.recognized === false || result.isValid === false;
-        const candidates = [result.tier, result.rarityTier, result.points, result.rarity, result.rank];
-        let tier = 0;
-        for (const candidate of candidates) {
-          if (candidate == null || candidate === '') continue;
-          const numeric = Number(candidate);
-          if (Number.isFinite(numeric) && String(candidate).trim() !== '') {
-            tier = Math.max(0, Math.min(7, Math.trunc(numeric)));
-            break;
+          const tier = Number(data.tier ?? data.rarityTier ?? data.points);
+          if (!Number.isInteger(tier) || tier < 0 || tier > 7) {
+            throw new Error('AI service returned an invalid rarity tier');
           }
-          const label = String(candidate).toLowerCase().replace(/[!_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
-          const matchedLabel = Object.keys(tierNames).find(name => label === name || label.includes(name));
-          if (matchedLabel) {
-            tier = tierNames[matchedLabel];
-            break;
+          const result = {
+            tier,
+            points: tier,
+            matched: String(data.matched || data.matchedAnswer || data.answer || rawInput.trim()).slice(0, 60),
+            source: 'ai-search'
+          };
+          aiAnswerCache.set(cacheKey, result);
+          if (aiAnswerCache.size > 250) aiAnswerCache.delete(aiAnswerCache.keys().next().value);
+          return result;
+        } catch (err) {
+          if (!state.aiQuestionActive) {
+            return { tier: 0, points: 0, matched: rawInput.trim(), source: 'inactive' };
           }
-          const tierNumber = label.match(/\btier\s*([0-7])\b/);
-          if (tierNumber) {
-            tier = Number(tierNumber[1]);
-            break;
+          if (attempt === 1) {
+            return { tier: 0, points: 0, matched: rawInput.trim(), source: 'offline' };
           }
+        } finally {
+          clearTimeout(timeout);
+          if (state.aiRequestController === controller) state.aiRequestController = null;
         }
-        if (explicitRejection) tier = 0;
-        const aiResult = {
-          tier,
-          points: tier,
-          matched: tier ? String(result.matched || result.answer || rawInput.trim()) : rawInput.trim(),
-          source: 'ai'
-        };
-        const localResult = evaluateAnswer(questionObj, rawInput);
-        if (tier > 0) {
-          aiAnswerCache.set(cacheKey, aiResult);
-          return { ...aiResult };
-        }
-        if (localResult.tier > 0) {
-          const localAnswer = { ...localResult, source: 'local' };
-          aiAnswerCache.set(cacheKey, localAnswer);
-          return { ...localAnswer };
-        }
-        const fallbackResult = await evaluateWithFallbacks(questionObj, rawInput);
-        const finalResult = fallbackResult || aiResult;
-        aiAnswerCache.set(cacheKey, finalResult);
-        return { ...finalResult };
-      } catch (error) {
-        if (!state.aiQuestionActive) return { tier: 0, points: 0, matched: '', source: 'inactive' };
-        const fallbackResult = await evaluateWithFallbacks(questionObj, rawInput);
-        if (fallbackResult) {
-          aiAnswerCache.set(cacheKey, fallbackResult);
-          return { ...fallbackResult };
-        }
-        return localFallback();
-      } finally {
-        clearTimeout(timeoutId);
-        if (state.aiRequestController === controller) state.aiRequestController = null;
       }
+      return { tier: 0, points: 0, matched: rawInput.trim(), source: 'offline' };
     }
 
     function pickRandomQuestions() { return []; }
@@ -2615,7 +2417,50 @@
       handleAttempt(val);
     });
 
-    async function handleAttempt(rawAnswer) {
+    const frogModal = document.getElementById('frog-code-modal');
+    const frogCodeInput = document.getElementById('frog-code-input');
+    const frogCodeMessage = document.getElementById('frog-code-message');
+
+    document.getElementById('fomo-frog-button').addEventListener('click', () => {
+      frogCodeMessage.textContent = '';
+      frogCodeInput.value = '';
+      frogModal.hidden = false;
+      frogCodeInput.focus();
+    });
+    document.getElementById('frog-code-close').addEventListener('click', () => {
+      frogModal.hidden = true;
+    });
+    frogModal.addEventListener('click', event => {
+      if (event.target === frogModal) frogModal.hidden = true;
+    });
+    document.getElementById('frog-code-form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (frogCodeInput.value.trim().toUpperCase() !== 'BASILE27') {
+        frogCodeMessage.textContent = 'That code isn’t right. Try again!';
+        return;
+      }
+      if (!document.getElementById('screen-game').classList.contains('active') || state.lockedCurrent || state.isEvaluating) {
+        frogCodeMessage.textContent = 'Start a question first, then come back to the frog.';
+        return;
+      }
+
+      const q = state.questions[state.currentIndex];
+      const answer = [7, 6, 5, 4, 3, 2, 1]
+        .flatMap(tier => q.answers[tier] || [])
+        .find(Boolean);
+      if (!answer) {
+        frogCodeMessage.textContent = 'The frog couldn’t find an answer for this question.';
+        return;
+      }
+
+      frogModal.hidden = true;
+      document.getElementById('answer-input').value = answer;
+      growAnswer();
+      showToast('FOMO Frog found an Ultra answer!');
+      handleAttempt(answer, 7);
+    });
+
+    async function handleAttempt(rawAnswer, secretTier = 0) {
       const q = state.questions[state.currentIndex];
       const ansInput = document.getElementById('answer-input');
       const submitBtn = document.getElementById('answer-submit-btn');
@@ -2627,7 +2472,9 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Searching... 🔎';
 
-      const evalRes = await evaluateAnswerWithAI(q, rawAnswer);
+      const evalRes = secretTier
+        ? { tier: secretTier, points: secretTier, matched: rawAnswer, source: 'secret' }
+        : await evaluateAnswerWithAI(q, rawAnswer);
 
       if (attemptGeneration !== state.questionGeneration || state.lockedCurrent) {
         state.isEvaluating = false;
@@ -3026,8 +2873,7 @@
       document.getElementById('lobby-start-btn').style.display = 'block';
       document.getElementById('retry-join-btn').style.display = 'none';
       document.getElementById('guest-wait-msg').style.display = 'none';
-            document.getElementById('lobby-settings-summary').textContent = state.multiGame === 'puffer' ? '🐡 Puffer Party • 5 rounds' : `${state.questionCount} Qs • ${state.timeLimit}s`;
-      document.getElementById('lobby-start-btn').textContent = state.multiGame === 'puffer' ? '🚀 Start Puffer Party' : '🚀 Start Expedition';
+      document.getElementById('lobby-settings-summary').textContent = `${state.questionCount} Qs • ${state.timeLimit}s`;
       document.getElementById('relay-dot').classList.remove('online');
       document.getElementById('relay-status-text').textContent = 'Registering room on Ocean Relay...';
 
@@ -3182,26 +3028,12 @@
         document.getElementById('retry-join-btn').style.display = 'none';
         document.getElementById('relay-dot').classList.add('online');
         document.getElementById('relay-status-text').textContent = 'Connected to Host Crew!';
-        state.players[state.peer.id] = {
-          id: state.peer.id,
-          name: state.name || 'Diver',
-          avatar: state.avatar || '🐬',
-          role: 'player',
-          ready: false,
-          score: 0,
-          depth: 0,
-          qPoints: 0,
-          answer: '-',
-          tier: 0,
-          answered: false
-        };
-        renderLobbyPlayers();
         conn.send({
           type: 'JOIN_REQUEST',
           player: {
             id: state.peer.id,
-            name: state.name || 'Diver',
-            avatar: state.avatar || '🐬',
+            name: state.name,
+            avatar: state.avatar,
             role: 'player',
             ready: false
           }
@@ -3238,21 +3070,17 @@
       showToast(`${player.name} was removed from the room.`);
     }
 
-        function handleHostReceivedData(conn, data) {
-      if (!data || typeof data !== 'object') return;
+    function handleHostReceivedData(conn, data) {
       if (data.type === 'JOIN_REQUEST') {
         const playerId = conn.peer;
         const requestedName = String(data.player && data.player.name != null ? data.player.name : '').trim();
         const safeName = !requestedName || requestedName === playerId || /^(?:krillion26-|peerjs-)/i.test(requestedName) || /^\d{12,}$/.test(requestedName)
           ? 'Diver'
           : requestedName.slice(0, 18);
-        const requestedAvatar = String(data.player && data.player.avatar || '🐬');
-        const safeAvatar = AVATARS.some(avatar => avatar.emoji === requestedAvatar) ? requestedAvatar : '🐬';
         state.players[playerId] = {
           ...data.player,
           id: playerId,
           name: safeName,
-          avatar: safeAvatar,
           ready: false,
           score: 0,
           depth: 0,
@@ -3264,8 +3092,6 @@
         broadcastLobbyState();
       } else if (data.type === 'SUBMIT_ANSWER') {
         hostProcessSubmission(data);
-      } else if (data.type === 'PUFFER_ACTION' && conn.peer === data.playerId) {
-        hostApplyPufferAction(conn.peer, data.action);
       } else if (data.type === 'READY_UPDATE' && conn.peer === data.playerId) {
         const player = state.players[data.playerId];
         if (player && player.role === 'player') {
@@ -3288,9 +3114,8 @@
       broadcastToGuests({
         type: 'LOBBY_UPDATE',
         players: state.players,
-                questionCount: state.questionCount,
-        timeLimit: state.timeLimit,
-        multiGame: state.multiGame
+        questionCount: state.questionCount,
+        timeLimit: state.timeLimit
       });
       updateLobbyReadinessUI();
     }
@@ -3377,12 +3202,12 @@
         return;
       }
       if (state.startingGame) return;
-            if (state.multiGame === 'trivia') state.questions = pickRandomQuestions(state.questionCount);
+      state.questions = pickRandomQuestions(state.questionCount);
       state.currentIndex = 0;
       state.score = 0;
       state.totalDepth = 0;
 
-      // 5,4,3,2,1 so everybody is ready, then the first game starts.
+      // 5,4,3,2,1 so everybody is ready, then the first question starts.
       state.startingGame = true;
       const startBtn = document.getElementById('lobby-start-btn');
       startBtn.disabled = true;
@@ -3401,137 +3226,11 @@
           clearInterval(state.startCountdownInterval);
             state.startingGame = false;
           updateLobbyReadinessUI();
-                    hideStartCountdown();
-          if (state.multiGame === 'puffer') startPufferParty();
-          else hostStartNextQuestion();
+          hideStartCountdown();
+          hostStartNextQuestion();
         }
       }, 1000);
     });
-
-        const PUFFER_TOTAL_ROUNDS = 5;
-    const PUFFER_ROUND_SECONDS = 15;
-
-    function startPufferParty() {
-      Object.values(state.players).forEach(player => {
-        player.score = 0;
-        player.depth = 0;
-        player.pufferSize = 0;
-        player.pufferLocked = false;
-        player.pufferBurst = false;
-      });
-      state.pufferRound = 1;
-      startPufferRound();
-    }
-
-    function startPufferRound() {
-      clearInterval(state.pufferTimerInterval);
-      state.pufferRoundActive = true;
-      state.pufferDeadline = Date.now() + PUFFER_ROUND_SECONDS * 1000;
-      Object.values(state.players).forEach(player => {
-        player.pufferSize = 0;
-        player.pufferLocked = player.role !== 'player';
-        player.pufferBurst = false;
-      });
-      showScreen('screen-puffer');
-      broadcastToGuests({ type: 'PUFFER_ROUND', round: state.pufferRound, deadline: state.pufferDeadline, players: state.players });
-      startPufferClientClock();
-      renderPufferParty();
-      state.pufferTimerInterval = setInterval(() => {
-        renderPufferParty();
-        if (Date.now() >= state.pufferDeadline) finishPufferRound();
-      }, 250);
-    }
-
-    function startPufferClientClock() {
-      clearInterval(state.pufferTimerInterval);
-      state.pufferTimerInterval = setInterval(renderPufferParty, 250);
-    }
-
-    function renderPufferParty() {
-      const mine = state.peer && state.players[state.peer.id];
-      const size = mine ? Number(mine.pufferSize) || 0 : 0;
-      const fill = document.getElementById('puffer-meter-fill');
-      const fish = document.getElementById('puffer-fish');
-      document.getElementById('puffer-round-title').textContent = `Round ${state.pufferRound} / ${PUFFER_TOTAL_ROUNDS}`;
-      document.getElementById('puffer-timer').textContent = Math.max(0, Math.ceil((state.pufferDeadline - Date.now()) / 1000));
-      document.getElementById('puffer-meter-value').textContent = `${size}%`;
-      fill.style.width = `${Math.min(100, size)}%`;
-      fill.classList.toggle('danger', size >= 75);
-      fish.style.transform = `scale(${0.7 + size / 160})`;
-      fish.classList.toggle('puffer-burst', !!(mine && mine.pufferBurst));
-      const active = state.pufferRoundActive && mine && mine.role === 'player' && !mine.pufferLocked && !mine.pufferBurst;
-      document.getElementById('puffer-pump-btn').disabled = !active;
-      document.getElementById('puffer-hold-btn').disabled = !active;
-      document.getElementById('puffer-pump-btn').textContent = mine && mine.pufferBurst ? '💥 Popped!' : '💨 Pump!';
-      document.getElementById('puffer-status').textContent = mine && mine.pufferBurst
-        ? 'Pop! Your puffer burst—wait for the next round.'
-        : mine && mine.pufferLocked ? 'Puffer secured. See how the crew did!' : 'Pump your puffer, then hold to bank your points!';
-
-      const board = Object.values(state.players).filter(p => p.role === 'player')
-        .sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById('puffer-scoreboard').innerHTML = board.map((player, index) => {
-        const playerSize = Math.min(100, Number(player.pufferSize) || 0);
-        const stateLabel = player.pufferBurst ? '💥 Popped' : player.pufferLocked ? '🔒 Banked' : '🐡 Pumping';
-        return `<div class="puffer-player-row"><span class="puffer-rank">${index + 1}</span><span class="puffer-player-avatar">${esc(player.avatar || '🐡')}</span><span class="puffer-player-name">${esc(getPlayerDisplayName(player))}<small>${stateLabel}</small></span><span class="puffer-player-progress"><i style="width:${playerSize}%"></i></span><strong>${player.score || 0}</strong></div>`;
-      }).join('');
-    }
-
-    function submitPufferAction(action) {
-      const player = state.peer && state.players[state.peer.id];
-      if (!state.pufferRoundActive || !player || player.pufferLocked || player.pufferBurst) return;
-      if (state.isHost) hostApplyPufferAction(state.peer.id, action);
-      else if (state.hostConn && state.hostConn.open) state.hostConn.send({ type: 'PUFFER_ACTION', playerId: state.peer.id, action });
-    }
-
-    document.getElementById('puffer-pump-btn').addEventListener('click', () => submitPufferAction('pump'));
-    document.getElementById('puffer-hold-btn').addEventListener('click', () => submitPufferAction('hold'));
-
-    function hostApplyPufferAction(playerId, action) {
-      if (!state.isHost || !state.pufferRoundActive) return;
-      const player = state.players[playerId];
-      if (!player || player.role !== 'player' || player.pufferLocked || player.pufferBurst) return;
-      if (action === 'pump') {
-        player.pufferSize += 5 + Math.floor(Math.random() * 11);
-        if (player.pufferSize >= 100) {
-          player.pufferSize = 100;
-          player.pufferBurst = true;
-          player.pufferLocked = true;
-        }
-      } else if (action === 'hold') {
-        player.pufferLocked = true;
-        player.score = (player.score || 0) + Math.floor((player.pufferSize || 0) / 10);
-      } else return;
-      renderPufferParty();
-      broadcastToGuests({ type: 'PUFFER_ROUND', round: state.pufferRound, deadline: state.pufferDeadline, players: state.players });
-      const activePlayers = Object.values(state.players).filter(p => p.role === 'player');
-      if (activePlayers.every(p => p.pufferLocked || p.pufferBurst)) finishPufferRound();
-    }
-
-    function finishPufferRound() {
-      if (!state.isHost || !state.pufferRoundActive) return;
-      state.pufferRoundActive = false;
-      clearInterval(state.pufferTimerInterval);
-      Object.values(state.players).forEach(player => {
-        if (player.role === 'player' && !player.pufferLocked && !player.pufferBurst) {
-          player.pufferLocked = true;
-          player.score = (player.score || 0) + Math.floor((player.pufferSize || 0) / 10);
-        }
-      });
-      const message = `Round ${state.pufferRound} banked! Next round soon...`;
-      document.getElementById('puffer-status').textContent = message;
-      renderPufferParty();
-      broadcastToGuests({ type: 'PUFFER_ROUND_RESULT', players: state.players, message });
-      state.pufferNextTimeout = setTimeout(() => {
-        if (state.pufferRound >= PUFFER_TOTAL_ROUNDS) {
-          const rankings = getSortedMultiplayerPlayers();
-          broadcastToGuests({ type: 'GAME_OVER', rankings });
-          showFinalPodium(rankings);
-        } else {
-          state.pufferRound++;
-          startPufferRound();
-        }
-      }, 3000);
-    }
 
     function hostStartNextQuestion() {
       Object.values(state.players).forEach(p => {
@@ -3608,20 +3307,18 @@
     function handleGuestReceivedData(data) {
       if (data.type === 'LOBBY_UPDATE') {
         state.players = data.players;
-                state.questionCount = data.questionCount;
+        state.questionCount = data.questionCount;
         state.timeLimit = data.timeLimit;
-        state.multiGame = data.multiGame || 'trivia';
-        document.getElementById('lobby-settings-summary').textContent = state.multiGame === 'puffer' ? '🐡 Puffer Party • 5 rounds' : `${state.questionCount} Qs • ${state.timeLimit}s`;
-        document.getElementById('lobby-start-btn').textContent = state.multiGame === 'puffer' ? '🚀 Start Puffer Party' : '🚀 Start Expedition';
+        document.getElementById('lobby-settings-summary').textContent = `${state.questionCount} Qs • ${state.timeLimit}s`;
         renderLobbyPlayers();
       } else if (data.type === 'START_QUESTION') {
-        if (data.index === 0 || state.questions.length !== data.total) {
-          state.questions = new Array(data.total);
-        }
         state.questions[data.index] = data.question;
         state.currentIndex = data.index;
         state.timeLimit = data.timeLimit;
         state.players = data.players || state.players;
+        if (!state.questions.length || state.questions.length !== data.total) {
+          state.questions = new Array(data.total).fill(data.question);
+        }
         startQuestionRound();
       } else if (data.type === 'QUESTION_PROGRESS') {
         state.players = data.players;
@@ -3640,20 +3337,6 @@
           document.getElementById('hud-score').textContent = `🌊 ${state.score} pts`;
         }
         revealMultiplayerQuestionTable();
-            } else if (data.type === 'PUFFER_ROUND') {
-        state.multiGame = 'puffer';
-        state.pufferRound = data.round;
-        state.pufferDeadline = data.deadline;
-        state.pufferRoundActive = true;
-        state.players = data.players || state.players;
-        showScreen('screen-puffer');
-        startPufferClientClock();
-        renderPufferParty();
-      } else if (data.type === 'PUFFER_ROUND_RESULT') {
-        state.pufferRoundActive = false;
-        state.players = data.players || state.players;
-        document.getElementById('puffer-status').textContent = data.message || 'Round complete!';
-        renderPufferParty();
       } else if (data.type === 'GAME_COUNTDOWN') {
         showStartCountdown(data.sec);
       } else if (data.type === 'COUNTDOWN') {
@@ -3745,20 +3428,15 @@
         .sort((a, b) => b.score - a.score || b.depth - a.depth);
     }
 
-        function showFinalPodium(rankedPlayers) {
+    function showFinalPodium(rankedPlayers) {
       clearInterval(state.timerInterval);
-      clearInterval(state.pufferTimerInterval);
-      clearTimeout(state.pufferNextTimeout);
       clearTimeout(state.autoAdvanceTimeout);
       showScreen('screen-results');
       playDiveSound(5);
 
       const topMe = rankedPlayers.find(isMePlayer) || rankedPlayers[0];
-            document.getElementById('final-depth-summary').textContent = topMe
-        ? state.multiGame === 'puffer'
-          ? `${topMe.avatar} ${getPlayerDisplayName(topMe)} scored ${topMe.score} Puffer Party points!`
-          : `${topMe.avatar} ${getPlayerDisplayName(topMe)} reached ${topMe.depth || state.totalDepth}m with ${topMe.score} points!`
-        : '';
+      document.getElementById('final-depth-summary').textContent =
+        topMe ? `${topMe.avatar} ${getPlayerDisplayName(topMe)} reached ${topMe.depth || state.totalDepth}m with ${topMe.score} points!` : '';
 
       const podiumGrid = document.getElementById('podium-grid');
       const restList = document.getElementById('rest-leaderboard');
@@ -3778,7 +3456,7 @@
             <div style="font-size:2.3rem;margin-bottom:4px;">${p.avatar}</div>
             <div style="font-weight:800;font-size:1rem;word-break:break-word;">${nameHTML(p)}</div>
             <div style="color:#7dd3fc;font-weight:800;font-size:1.1rem;margin-top:4px;">${p.score} pts</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">${state.multiGame === 'puffer' ? '🐡 Puffer Party' : `${p.depth || 0}m deep`}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">${p.depth || 0}m deep</div>
           `;
         } else {
           col.style.opacity = '0.35';
@@ -3921,9 +3599,7 @@
   .eyes i{display:block;width:var(--es,6px);height:var(--es,6px);border-radius:50%;background:var(--ec);
     box-shadow:0 0 10px var(--ec),0 0 22px var(--ec)}
   @keyframes eyeBlink{0%,42%,48%,100%{opacity:1}45%{opacity:0}}
-      .landmark{position:absolute;pointer-events:none;opacity:.22;filter:grayscale(1) brightness(.6)}
-
-  
+  .landmark{position:absolute;pointer-events:none;opacity:.22;filter:grayscale(1) brightness(.6)}
 
 </style>
 <div id="dive-vignette"></div>
@@ -4051,8 +3727,7 @@
   const FS = ['2rem', '2.2rem', '2.6rem', '3rem', '3.5rem', '4rem', '4.3rem', '4.7rem'];
 
   triggerCleanDiveSequence = function (tier, earnedPts, newTotalDepth, statusNoteText, onComplete) {
-        const meta = TIER_META[tier], cfg = CFG[tier];
-    if (typeof window.krPlayRarityCelebration === 'function') window.krPlayRarityCelebration(tier);
+    const meta = TIER_META[tier], cfg = CFG[tier];
     const inp = document.getElementById('answer-input');
     const rect = inp.getBoundingClientRect();           // measure before the card collapses
     const startY = rect.height ? rect.top + rect.height / 2 : 260;
@@ -4064,6 +3739,8 @@
 
     clearDive();
     gameCard.classList.add('dive-hidden');
+    showTierPopup(tier, earnedPts, meta.depthGain);
+
     appShell.classList.add('minimized-mode');
     gameCard.classList.add('minimized-qna');
     document.getElementById('mini-q-label').textContent = `Q${state.currentIndex + 1}/${state.questions.length}`;
@@ -4885,6 +4562,33 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 </style>
+<style id="fomo-frog-styles">
+  #fomo-frog-button {
+    position: fixed; right: 18px; top: 88px; z-index: 60; display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 14px; border: 1px solid rgba(134,239,172,.55); border-radius: 999px;
+    background: rgba(5,35,30,.92); color: #dcfce7; font: 700 .88rem 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 8px 24px rgba(0,0,0,.38); cursor: pointer;
+  }
+  #fomo-frog-button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(52,211,153,.28); }
+  #frog-code-modal[hidden] { display: none; }
+  #frog-code-modal {
+    position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 18px;
+    background: rgba(1,8,20,.78); backdrop-filter: blur(8px);
+  }
+  .frog-code-card {
+    position: relative; width: min(100%, 390px); padding: 28px; border: 1px solid rgba(134,239,172,.48);
+    border-radius: 24px; background: linear-gradient(145deg, #0b2b35, #071426); text-align: center;
+    box-shadow: 0 24px 70px rgba(0,0,0,.58), 0 0 36px rgba(52,211,153,.15);
+  }
+  .frog-code-card h2 { color: #86efac; font-size: 1.55rem; margin-bottom: 6px; }
+  .frog-code-card p { color: #bae6fd; font-size: .9rem; margin-bottom: 18px; }
+  .frog-code-icon { font-size: 3.5rem; margin-bottom: 4px; }
+  .frog-code-card .field-label { text-align: left; }
+  .frog-code-card .primary-btn { margin-top: 14px; }
+  .frog-code-close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; color: #e0f2fe; font-size: 1.8rem; cursor: pointer; }
+  #frog-code-message { min-height: 1.3em; margin-top: 8px; color: #fde68a; font-size: .82rem; font-weight: 700; }
+  @media (max-width: 640px) { #fomo-frog-button { top: 72px; right: 10px; padding: 9px 11px; } }
+</style>
 <style id="kr-rarity-celebration-styles">
   #kr-rarity-fx {
     position: fixed;
@@ -4903,7 +4607,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     visibility: visible;
   }
 
-    #kr-rarity-fx .kr-fx-title {
+  #kr-rarity-fx .kr-fx-title {
     position: relative;
     z-index: 5;
     max-width: 90vw;
@@ -4912,7 +4616,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     border-radius: 22px;
     background: rgba(2, 8, 23, .86);
     box-shadow: 0 0 38px currentColor, 0 18px 50px rgba(0, 0, 0, .6);
-    color: currentColor;
+    color: #fff;
     text-align: center;
     font: 700 clamp(1.7rem, 6vw, 3.5rem) 'Fredoka', sans-serif;
     text-shadow: 0 0 18px currentColor;
@@ -4924,7 +4628,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     to { opacity: 1; transform: scale(1) rotate(0); }
   }
 
-    #kr-rarity-fx.tier-1 { color: #94a3b8; }
+  #kr-rarity-fx.tier-1 { color: #cbd5e1; }
   #kr-rarity-fx.tier-2 { color: #34d399; }
   #kr-rarity-fx.tier-3 { color: #38bdf8; }
   #kr-rarity-fx.tier-4 { color: #c084fc; }
@@ -5147,58 +4851,11 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     will-change: transform, opacity;
   }
 
-    .kr-roast-emoji {
+  .kr-roast-emoji {
     font-size: var(--size);
     filter: drop-shadow(0 5px 8px rgba(0,0,0,.45));
     animation: kr-roast-fall var(--dur) cubic-bezier(.25,.7,.35,1) var(--delay) both;
   }
-
-  .kr-meteor {
-    position: absolute; left: var(--x); top: var(--y); width: var(--len); height: 4px;
-    border-radius: 999px; transform: rotate(35deg); transform-origin: left center;
-    background: linear-gradient(90deg, #fff7ed, #fb923c 45%, transparent);
-    box-shadow: 0 0 12px #fb923c, 0 0 26px #f97316;
-    animation: kr-meteor-fall var(--dur) ease-in var(--delay) both;
-  }
-  @keyframes kr-meteor-fall {
-    0% { opacity: 0; transform: translate(0,0) rotate(35deg); }
-    10% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(35deg); }
-  }
-
-  .kr-gold-burst {
-    position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; border: 8px solid #fbbf24;
-    border-radius: 50%; box-shadow: 0 0 35px 16px rgba(251,191,36,.8);
-    animation: kr-gold-explode 1.15s cubic-bezier(.12,.75,.22,1) both;
-  }
-  @keyframes kr-gold-explode {
-    0% { opacity: 1; transform: translate(-50%,-50%) scale(.1); }
-    100% { opacity: 0; transform: translate(-50%,-50%) scale(30); }
-  }
-
-  .kr-eggplant {
-    position: absolute; left: var(--x); top: -12vh; font-size: var(--size);
-    filter: drop-shadow(0 0 12px rgba(192,132,252,.8));
-    animation: kr-eggplant-fall var(--dur) ease-in var(--delay) both;
-  }
-  @keyframes kr-eggplant-fall {
-    0% { opacity: 0; transform: translateY(-8vh) rotate(-20deg) scale(.5); }
-    12% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--drift),115vh) rotate(var(--spin)) scale(1); }
-  }
-
-  .kr-laser {
-    position: absolute; left: var(--x); top: var(--y); width: var(--len); height: 3px;
-    transform: rotate(var(--angle)); transform-origin: left center;
-    background: linear-gradient(90deg, transparent, #39ff14 20%, #a3ff6b 75%, transparent);
-    box-shadow: 0 0 10px #39ff14, 0 0 24px #39ff14;
-    animation: kr-laser-sweep 1.15s ease-in-out var(--delay) infinite alternate;
-  }
-  @keyframes kr-laser-sweep {
-    from { opacity: .25; transform: rotate(calc(var(--angle) - 18deg)) scaleX(.65); }
-    to { opacity: 1; transform: rotate(calc(var(--angle) + 18deg)) scaleX(1); }
-  }
-
 
   @keyframes kr-roast-fall {
     0% { opacity: 0; transform: translate3d(0,-8vh,0) rotate(-24deg) scale(.4); }
@@ -5234,50 +4891,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     }
   }
 </style>
-<style id="puffer-party-styles">
-  .multi-game-picker { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 12px; }
-  .multi-game-option { padding:14px; color:#e0f2fe; font:700 1rem 'Plus Jakarta Sans',sans-serif; border:1px solid rgba(125,211,252,.28); border-radius:15px; background:rgba(4,15,32,.72); cursor:pointer; }
-  .multi-game-option.selected { border-color:#fbbf24; color:#fde68a; box-shadow:0 0 20px rgba(251,191,36,.18); background:rgba(120,76,10,.22); }
-  .puffer-howto { margin:0 0 18px; color:#fde68a; font-size:.88rem; text-align:center; }
-  .puffer-heading { text-align:center; margin-bottom:16px; }
-  .puffer-eyebrow { color:#fde68a; font-weight:800; letter-spacing:.12em; font-size:.75rem; }
-  .puffer-heading h1 { margin:4px 0; font-size:clamp(2rem,7vw,3rem); color:#fff; }
-  .puffer-heading p { color:#bae6fd; }
-  .puffer-clock { display:flex; flex-direction:column; align-items:center; justify-content:center; width:82px; height:82px; margin:0 auto 16px; border-radius:50%; background:rgba(2,10,26,.8); border:2px solid #fbbf24; box-shadow:0 0 25px rgba(251,191,36,.18); }
-  .puffer-clock span { font:700 2rem 'Fredoka',sans-serif; color:#fde68a; line-height:1; }
-  .puffer-clock small { margin-top:4px; font-size:.55rem; letter-spacing:.12em; color:#bae6fd; }
-  .puffer-arena { text-align:center; padding:20px; border:1px solid rgba(125,211,252,.2); border-radius:20px; background:radial-gradient(ellipse,rgba(14,165,233,.18),rgba(3,12,29,.55)); }
-  .puffer-fish { display:inline-block; font-size:clamp(5rem,18vw,9rem); line-height:1.1; transform-origin:center; transition:transform .25s cubic-bezier(.2,.8,.3,1.3),filter .2s; filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-  .puffer-fish.puffer-burst { animation:puffer-pop .45s ease-out forwards; }
-  @keyframes puffer-pop { 50% { transform:scale(1.3) rotate(12deg); } 100% { transform:scale(.2); opacity:.2; } }
-  .puffer-meter { height:15px; margin-top:10px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.14); }
-  .puffer-meter div { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#34d399,#fbbf24); transition:width .22s ease; }
-  .puffer-meter div.danger { background:linear-gradient(90deg,#fbbf24,#fb7185); }
-  .puffer-meter-label { display:flex; justify-content:space-between; margin-top:6px; color:#bae6fd; font-size:.78rem; }
-  .puffer-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 20px; }
-  .puffer-controls button { width:100%; }
-  .puffer-controls button:disabled { opacity:.45; cursor:not-allowed; }
-  .puffer-scoreboard { display:grid; gap:8px; }
-  .puffer-player-row { display:grid; grid-template-columns:24px 30px minmax(85px,1fr) minmax(55px,1fr) 38px; align-items:center; gap:8px; padding:9px 11px; border:1px solid rgba(125,211,252,.17); border-radius:13px; background:rgba(4,15,32,.65); }
-  .puffer-rank { color:#7dd3fc; font-weight:800; }
-  .puffer-player-avatar { font-size:1.35rem; }
-  .puffer-player-name { min-width:0; overflow-wrap:anywhere; font-weight:700; }
-  .puffer-player-name small { display:block; color:#bae6fd; font-size:.68rem; font-weight:600; }
-  .puffer-player-progress { height:8px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.12); }
-  .puffer-player-progress i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#34d399,#fbbf24); transition:width .2s; }
-  .puffer-player-row strong { text-align:right; color:#fde68a; }
-  .puffer-footnote { margin-top:12px; text-align:center; color:#bae6fd; font-size:.78rem; }
-  body.puffer-mode-active #diver-stage { display:none; }
-  body.puffer-mode-active .app-shell { margin-top:40px; }
-  @media(max-width:540px) { .puffer-player-row { grid-template-columns:20px 26px minmax(70px,1fr) minmax(38px,.65fr) 32px; gap:5px; padding:8px; } .puffer-controls { grid-template-columns:1fr; } }
-</style>
-<script>
-  const pufferOriginalShowScreen = showScreen;
-  showScreen = function (screenId) {
-    pufferOriginalShowScreen(screenId);
-    document.body.classList.toggle('puffer-mode-active', screenId === 'screen-puffer');
-  };
-</script>
+
 <script id="kr-rarity-celebration-script">
 (() => {
   const root = document.createElement('div');
@@ -5398,8 +5012,8 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     }
   }
 
-    function addCommonLaughers() {
-    const emojis = ['😂', '🤣', '💀', '😂', '💀'];
+  function addCommonLaughers() {
+    const emojis = ['😂', '🤣', '😭', '😂', '💀'];
     for (let i = 0; i < 34; i++) {
       const emoji = document.createElement('span');
       emoji.className = 'kr-roast-emoji';
@@ -5414,8 +5028,8 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     }
   }
 
-    function addTierSparkles(tier) {
-    const symbols = tier === 2 ? ['🤔'] : tier === 3 ? ['👍'] : ['🌟', '🔮', '✨', '💫'];
+  function addTierSparkles(tier) {
+    const symbols = tier === 2 ? ['✨', '🫧', '💫'] : tier === 3 ? ['✨', '💎', '🌟'] : ['🌟', '🔮', '✨', '💫'];
     const count = 14 + tier * 7;
     for (let i = 0; i < count; i++) {
       const spark = document.createElement('span');
@@ -5428,55 +5042,6 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       spark.style.setProperty('--dx', `${-120 + Math.random() * 240}px`);
       spark.style.setProperty('--dy', `${-120 + Math.random() * 240}px`);
       root.appendChild(spark);
-    }
-  }
-
-    function addMeteorShower() {
-    for (let i = 0; i < 24; i++) {
-      const meteor = document.createElement('i');
-      meteor.className = 'kr-meteor';
-      meteor.style.setProperty('--x', `${Math.random() * 105 - 5}%`);
-      meteor.style.setProperty('--y', `${Math.random() * 55}%`);
-      meteor.style.setProperty('--len', `${55 + Math.random() * 110}px`);
-      meteor.style.setProperty('--dx', `${100 + Math.random() * 220}px`);
-      meteor.style.setProperty('--dy', `${100 + Math.random() * 220}px`);
-      meteor.style.setProperty('--dur', `${.7 + Math.random() * .9}s`);
-      meteor.style.setProperty('--delay', `${Math.random() * 1.5}s`);
-      root.appendChild(meteor);
-    }
-  }
-
-  function addGoldenExplosion() {
-    const burst = document.createElement('i');
-    burst.className = 'kr-gold-burst';
-    root.appendChild(burst);
-  }
-
-  function addEggplants() {
-    for (let i = 0; i < 24; i++) {
-      const eggplant = document.createElement('span');
-      eggplant.className = 'kr-eggplant';
-      eggplant.textContent = '🍆';
-      eggplant.style.setProperty('--x', `${Math.random() * 100}%`);
-      eggplant.style.setProperty('--size', `${1.6 + Math.random() * 2}rem`);
-      eggplant.style.setProperty('--dur', `${2.2 + Math.random() * 1.5}s`);
-      eggplant.style.setProperty('--delay', `${1.15 + Math.random() * .8}s`);
-      eggplant.style.setProperty('--drift', `${-90 + Math.random() * 180}px`);
-      eggplant.style.setProperty('--spin', `${-360 + Math.random() * 720}deg`);
-      root.appendChild(eggplant);
-    }
-  }
-
-  function addGreenLasers() {
-    for (let i = 0; i < 12; i++) {
-      const laser = document.createElement('i');
-      laser.className = 'kr-laser';
-      laser.style.setProperty('--x', `${Math.random() * 100}%`);
-      laser.style.setProperty('--y', `${Math.random() * 100}%`);
-      laser.style.setProperty('--len', `${180 + Math.random() * 280}px`);
-      laser.style.setProperty('--angle', `${-70 + Math.random() * 140}deg`);
-      laser.style.setProperty('--delay', `${Math.random() * .8}s`);
-      root.appendChild(laser);
     }
   }
 
@@ -5500,7 +5065,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       return;
     }
 
-        if (safeTier === 2 || safeTier === 3) {
+    if (safeTier >= 2 && safeTier <= 4) {
       addTierSparkles(safeTier);
       finishTimer = setTimeout(() => {
         root.classList.remove('active');
@@ -5509,17 +5074,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       return;
     }
 
-    if (safeTier === 4) {
-      addMeteorShower();
-      finishTimer = setTimeout(() => {
-        root.classList.remove('active');
-        root.replaceChildren();
-      }, 2800);
-      return;
-    }
-
     if (safeTier === 5) {
-      addGoldenExplosion();
       addGoldConfetti();
       finishTimer = setTimeout(() => {
         root.classList.remove('active');
@@ -5528,9 +5083,8 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       return;
     }
 
-        if (safeTier === 6) {
+    if (safeTier === 6) {
       addMythicFireworks();
-      addEggplants();
       finishTimer = setTimeout(() => {
         root.classList.remove('active');
         root.replaceChildren();
@@ -5538,9 +5092,8 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       return;
     }
 
-        if (safeTier === 7) {
+    if (safeTier === 7) {
       addUltraExplosion();
-      addGreenLasers();
       finishTimer = setTimeout(() => {
         root.classList.remove('active');
         root.replaceChildren();
@@ -5554,221 +5107,21 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
     }, safeTier === 0 ? 900 : 1300);
   }
 
-    window.krPlayRarityCelebration = playCelebration;
-})();
-</script>
-<style id="kr-home-polish">
-  #screen-menu.active { animation: home-arrive .65s cubic-bezier(.2,.8,.2,1) both; }
-  #screen-menu .title-hero h1 {
-    background: linear-gradient(105deg, #fff 8%, #a5f3fc 34%, #38bdf8 52%, #c4b5fd 72%, #fff 94%);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: home-title-shimmer 6s ease-in-out infinite, home-title-float 4s ease-in-out infinite;
-    filter: drop-shadow(0 0 24px rgba(56,189,248,.45));
-  }
-  #screen-menu .title-hero p { animation: home-copy-in .7s .12s both; }
-  #screen-menu .rarity-pill {
-    position: relative;
-    overflow: hidden;
-    border-color: color-mix(in srgb, currentColor 35%, transparent);
-    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
-    animation: home-rise .55s both;
-  }
-  #screen-menu .rarity-pill:nth-child(1) { animation-delay: .08s; }
-  #screen-menu .rarity-pill:nth-child(2) { animation-delay: .13s; }
-  #screen-menu .rarity-pill:nth-child(3) { animation-delay: .18s; }
-  #screen-menu .rarity-pill:nth-child(4) { animation-delay: .23s; }
-  #screen-menu .rarity-pill:nth-child(5) { animation-delay: .28s; }
-  #screen-menu .rarity-pill:nth-child(6) { animation-delay: .33s; }
-  #screen-menu .rarity-pill:nth-child(7) { animation-delay: .38s; }
-  #screen-menu .rarity-pill::after {
-    content: ""; position: absolute; inset: 0 auto 0 -70%; width: 45%;
-    transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
-    transition: left .55s ease;
-  }
-  #screen-menu .rarity-pill:hover { transform: translateY(-3px); box-shadow: 0 8px 22px color-mix(in srgb, currentColor 24%, transparent); }
-  #screen-menu .rarity-pill:hover::after { left: 130%; }
-  #screen-menu .avatar-btn { animation: avatar-bob 3.8s ease-in-out infinite; }
-  #screen-menu .avatar-btn:nth-child(2n) { animation-delay: -.7s; }
-  #screen-menu .avatar-btn:nth-child(3n) { animation-delay: -1.4s; }
-  #screen-menu .avatar-btn.selected { box-shadow: 0 0 0 1px rgba(125,211,252,.5), 0 0 26px rgba(56,189,248,.42); }
-  #screen-menu .mode-card {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border-color: rgba(125,211,252,.36);
-    transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .28s ease;
-  }
-  #screen-menu .mode-card::after {
-    content: ""; position: absolute; z-index: -1; inset: -60% auto -60% -50%; width: 35%;
-    transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
-    transition: left .65s ease;
-  }
-  #screen-menu .mode-card:hover { transform: translateY(-6px); border-color: #67e8f9; box-shadow: 0 20px 42px rgba(14,165,233,.26); }
-  #screen-menu .mode-card:hover::after { left: 125%; }
-  #screen-menu .mode-icon { display: inline-block; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-  #screen-menu .mode-card:hover .mode-icon { transform: translateY(-4px) scale(1.15) rotate(-5deg); }
-  #screen-menu > div:not(.title-hero):not(.rarity-strip) { animation: home-copy-in .55s both; }
-  #screen-menu > div:nth-of-type(3) { animation-delay: .12s; }
-  #screen-menu > div:nth-of-type(4) { animation-delay: .2s; }
-  #screen-menu > div:nth-of-type(5) { animation-delay: .28s; }
-  @keyframes home-arrive { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
-  @keyframes home-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes home-copy-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes home-title-shimmer { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
-  @keyframes home-title-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
-  @keyframes avatar-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
-  @media (prefers-reduced-motion: reduce) {
-    #screen-menu *, #screen-menu *::before, #screen-menu *::after { animation: none !important; transition-duration: .01ms !important; }
-  }
-</style>
-<style id="fomo-mascot-styles">
-  #fomo-tool {
-    position: fixed;
-    left: max(14px, env(safe-area-inset-left, 0px));
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
-    z-index: 10000;
-    width: 142px;
-    padding: 8px;
-    border: 1px solid rgba(125,211,252,.45);
-    border-radius: 18px;
-    color: #f0f9ff;
-    background: linear-gradient(145deg, rgba(8,38,66,.96), rgba(3,12,29,.96));
-    box-shadow: 0 8px 26px rgba(0,0,0,.42), 0 0 18px rgba(56,189,248,.15);
-    font: 700 .72rem 'Plus Jakarta Sans', sans-serif;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #fomo-tool:hover { transform: translateY(-3px); border-color: #7dd3fc; }
-  #fomo-tool:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
-  .fomo-scene { height: 82px; position: relative; display: block; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 100%, rgba(56,189,248,.3), transparent 68%); }
-  .fomo-unicorn { position: absolute; left: 14px; bottom: 0; font-size: 3.55rem; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
-  .fomo-rider { position: absolute; left: 43px; bottom: 23px; font-size: 2.55rem; line-height: 1; transform: rotate(-9deg); filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
-  .fomo-corn { position: absolute; left: 74px; top: 1px; font-size: 1.7rem; transform: rotate(-35deg); transform-origin: bottom center; filter: drop-shadow(0 0 6px rgba(251,191,36,.7)); }
-  .fomo-name { display: block; margin-top: 4px; color: #fde68a; letter-spacing: .02em; }
-  #fomo-tip { position: fixed; left: max(14px, env(safe-area-inset-left, 0px)); bottom: max(164px, calc(env(safe-area-inset-bottom, 0px) + 164px)); z-index: 10000; width: min(270px, calc(100vw - 28px)); padding: 12px 14px; border: 1px solid rgba(251,191,36,.55); border-radius: 14px; color: #f0f9ff; background: rgba(3,12,29,.97); box-shadow: 0 10px 28px rgba(0,0,0,.45); font-size: .84rem; line-height: 1.45; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; pointer-events: none; }
-  #fomo-tip.show { opacity: 1; visibility: visible; transform: translateY(0); }
-  #fomo-tip strong { display:block; margin-bottom:3px; color:#fde68a; }
-  @media (max-width: 640px) {
-    #fomo-tool { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
-    #fomo-tip { bottom: calc(238px + env(safe-area-inset-bottom, 0px)); }
-  }
-  @media (prefers-reduced-motion: reduce) { #fomo-tool, #fomo-tip { transition: none; } }
-</style>
-<button id="fomo-tool" type="button" aria-label="The Frog Of Missing Out. Click for a guessing tip." aria-controls="fomo-tip" aria-expanded="false">
-  <span class="fomo-scene" aria-hidden="true"><span class="fomo-unicorn">🦄</span><span class="fomo-rider">🐸</span><span class="fomo-corn">🌽</span></span>
-  <span class="fomo-name">The Frog Of Missing Out</span>
-</button>
-<div id="fomo-tip" role="status" aria-live="polite"><strong>Frog's tip</strong><span id="fomo-tip-text"></span></div>
-<script>
-  (() => {
-    const tips = [
-      'Think of a specific answer, not just the first obvious one. Rarer valid answers can dive deeper!',
-      'Use the question category as a clue: name something that clearly fits before getting creative.',
-      'Try a precise name or type—for example, a particular species, variety, or style.',
-      'If your first guess is not recognized, try another answer. You can make multiple attempts before time runs out.',
-      'For geography questions, think beyond the biggest countries and best-known cities.',
-      'For nature questions, a specific animal, plant, or habitat may be a rarer answer.',
-      'Keep spelling simple and use the name people commonly recognize.'
-    ];
-    let nextTip = 0;
-    const button = document.getElementById('fomo-tool');
-    const panel = document.getElementById('fomo-tip');
-    const text = document.getElementById('fomo-tip-text');
-    button.addEventListener('click', () => {
-      text.textContent = tips[nextTip];
-      nextTip = (nextTip + 1) % tips.length;
-      panel.classList.add('show');
-      button.setAttribute('aria-expanded', 'true');
-    });
-    document.addEventListener('click', event => {
-      if (!button.contains(event.target)) {
-        panel.classList.remove('show');
-        button.setAttribute('aria-expanded', 'false');
-      }
-    });
-  })();
-</script>
-<script>
-  // Swap niche/technical topics for fictional-character prompts one-for-one.
-  (() => {
-    const specialistCategories = new Set([
-      'Medical Specialties', 'Chemical Elements', 'Body Organs', 'Math Concepts', 'Units of Measurement',
-      'Programming Languages', 'Web Browsers', 'Computer Hardware', 'Shapes', 'Constellations', 'Space Missions',
-      'School & Science', 'Hand Tools', 'Kitchen Utensils', 'Household Appliances', 'Fabrics',
-      'Weather Instruments', 'Photography', 'Theatre Roles', 'Diving Equipment', 'Renewable Energy',
-      'Weather Fronts', 'Oceanography Terms', 'Ocean Research Instruments', 'Engineering Fields',
-      'Cybersecurity Terms', 'Data Structures', 'Web Protocols', 'Computer Peripherals', 'Digital Image Formats',
-      'Archaeology Tools', 'Geological Eras', 'Space Telescopes', 'Computer File Types', 'Coding Concepts',
-      'Scientific Instruments', 'Robotics Terms', 'Accessibility Technology', 'Cloud Computing',
-      'Programming Paradigms', 'Branches of Physics', 'Chemistry Lab Equipment', 'Space Orbits',
-      'Ocean Currents', 'Sea Ice Forms', 'Soil Types', 'Rocks', 'Fossils', 'Fictional Detectives'
-    ]);
-    const characterRows = [
-      ['Fictional Heroes','Name a fictional hero!','Harry Potter, Luke Skywalker, Frodo Baggins|Katniss Everdeen, Percy Jackson, Wonder Woman|Aragorn, Buffy Summers, Aang|Lyra Belacqua, Ender Wiggin, Geralt of Rivia|Elric of Melniboné, Ged, Pippi Longstocking'],
-      ['Fictional Villains','Name a fictional villain!','Joker, Darth Vader, Voldemort|Thanos, Ursula, Scar|Sauron, Maleficent, Hannibal Lecter|Judge Doom, GLaDOS, Nurse Ratched|Kilgrave, Shere Khan, Aku'],
-      ['Animated Characters','Name a character from an animated film or show!','Shrek, SpongeBob SquarePants, Bugs Bunny|Puss in Boots, Dory, Po|Totoro, Marcel the Shell, Kipo Oak|Calcifer, Princess Mononoke, Baymax|The Iron Giant, Hilda, Courage the Cowardly Dog'],
-      ['Video Game Characters','Name a video game character!','Mario, Sonic, Pikachu|Lara Croft, Link, Kirby|Samus Aran, Aloy, Solid Snake|Ryu Hayabusa, Zagreus, The Knight|Auron, Vivi, Chun-Li'],
-      ['Fantasy Characters','Name a character from a fantasy story!','Gandalf, Harry Potter, Bilbo Baggins|Hermione Granger, Daenerys Targaryen, Aslan|Ged, Kvothe, Granny Weatherwax|Elric of Melniboné, Pug, Lyra Belacqua|Fafhrd, Cugel the Clever, Taran'],
-      ['Science Fiction Characters','Name a character from science fiction!','Spock, Luke Skywalker, Neo|Ellen Ripley, The Doctor, Sarah Connor|Paul Atreides, Motoko Kusanagi, Ender Wiggin|Murderbot, Takeshi Kovacs, Valentine Michael Smith|R. Daneel Olivaw, Hari Seldon, John Carter'],
-      ['Comic Book Characters','Name a comic book character!','Batman, Superman, Spider-Man|Wonder Woman, Wolverine, The Flash|Hellboy, Judge Dredd, Jessica Jones|The Sandman, Rorschach, Swamp Thing|Mister Miracle, Kamala Khan, Dream'],
-      ['Cartoon Characters','Name a cartoon character!','Mickey Mouse, Tom, Jerry|Scooby-Doo, Popeye, Garfield|Daria Morgendorffer, Mordecai, Courage|Freakazoid, Samurai Jack, Bender|Rocko, Moomintroll, The Tick'],
-      ['Movie Characters','Name a character from a movie!','Indiana Jones, Elsa, Rocky Balboa|Marty McFly, Jack Sparrow, Shrek|Amélie Poulain, Max Rockatansky, Furiosa|Jules Winnfield, Clarice Starling, Rick Deckard|Travis Bickle, Chihiro, The Dude'],
-      ['Television Characters','Name a character from a TV show!','Sherlock Holmes, Wednesday Addams, Walter White|Eleven, Buffy Summers, Omar Little|Fleabag, Dale Cooper, Leslie Knope|Lorne Malvo, Villanelle, Nandor|Columbo, Mabel Mora, Rust Cohle'],
-      ['Book Characters','Name a character from a book!','Alice, Sherlock Holmes, Peter Pan|Matilda, Jo March, Anne Shirley|Sethe, Ignatius J. Reilly, Dorothea Brooke|Raskolnikov, Humbert Humbert, Clarissa Dalloway|Titus Groan, Gormenghast, Zeno Cosini'],
-      ['Disney Characters','Name a character from a Disney story!','Mickey Mouse, Cinderella, Simba|Mulan, Stitch, Tiana|Megara, Kida, Esmeralda|Figment, Oswald the Lucky Rabbit, Eilonwy|Madame Medusa, Bernard, Bianca'],
-      ['Pixar Characters','Name a character from a Pixar film!','Woody, Nemo, Buzz Lightyear|Remy, WALL-E, Joy|Merida, Miguel Rivera, Edna Mode|Luca Paguro, Mei Lee, Sox|Arlo, Dug, Anton Ego'],
-      ['Anime Characters','Name an anime character!','Naruto, Goku, Sailor Moon|Tanjiro Kamado, Spike Spiegel, Ash Ketchum|Motoko Kusanagi, Vash the Stampede, Kenshin Himura|Rei Ayanami, Yusuke Urameshi, Kiki|Kino, Nana Osaki, Mugen'],
-      ['Manga Characters','Name a character from a manga!','Luffy, Naruto, Goku|Sailor Moon, Light Yagami, Ichigo Kurosaki|Thorfinn, Guts, Osamu Tezuka’s Astro Boy|Yotsuba, Johan Liebert, Kaiman|Punpun Onodera, Phosphophyllite, Hyakkimaru'],
-      ['Fictional Wizards','Name a wizard or magic-user from fiction!','Harry Potter, Gandalf, Merlin|Hermione Granger, Doctor Strange, Sabrina Spellman|Elminster, Rincewind, Ged|Pug, Granny Weatherwax, Raistlin Majere|Howl Jenkins Pendragon, Prospero, Belgarath'],
-      ['Fictional Robots','Name a fictional robot!','R2-D2, WALL-E, Optimus Prime|C-3PO, Baymax, Bender|Data, The Iron Giant, K-2SO|Marvin the Paranoid Android, GLaDOS, Robbie the Robot|Tik-Tok, Murderbot, Tachikoma'],
-      ['Fictional Aliens','Name an alien character from fiction!','E.T., Yoda, Chewbacca|Spock, Stitch, Gamora|Mork, Groot, The Doctor|Kang, Lrrr, Zim|Ford Prefect, Klaatu, Paul'],
-      ['Fictional Monsters','Name a monster from a fictional story!','Godzilla, Dracula, Frankenstein’s monster|King Kong, the Xenomorph, the Mummy|The Babadook, Pennywise, Clover|Cthulhu, Gmork, The Thing|The Jabberwock, Grendel, the Pale Man'],
-      ['Fictional Sidekicks','Name a fictional sidekick!','Robin, Donkey, Samwise Gamgee|Chewbacca, Ron Weasley, Tails|Sancho Panza, Dr. Watson, Kato|C-3PO, Pumbaa, Sokka|Gimli, Passepartout, Tonto'],
-      ['Fictional Royalty','Name a fictional king, queen, prince, or princess!','Elsa, Simba, Princess Leia|T’Challa, Aragorn, Princess Fiona|Princess Bubblegum, King Arthur, Mufasa|Rhaenyra Targaryen, Princess Mononoke, Queen Mab|Eilonwy, Elric, Queen Susan'],
-      ['Fictional Pirates','Name a pirate character from fiction!','Jack Sparrow, Captain Hook, Long John Silver|Dread Pirate Roberts, Blackbeard, Guybrush Threepwood|Anne Bonny, Captain Harlock, Sinbad|Corto Maltese, Monkey D. Luffy, Captain Blood|Stede Bonnet, Bartholomew Roberts, Israel Hands'],
-      ['Fictional Adventurers','Name a fictional adventurer!','Indiana Jones, Lara Croft, Tintin|Bilbo Baggins, Moana, Han Solo|Phileas Fogg, Allan Quatermain, Rick O’Connell|Carmen Sandiego, Milo Thatch, Nathan Drake|Ijon Tichy, Buckaroo Banzai, Dirk Pitt'],
-      ['Fictional Teachers','Name a teacher character from fiction!','Mr. Miyagi, Professor X, Miss Frizzle|Albus Dumbledore, Mr. Feeny, John Keating|Roland G. Frye, Dewey Finn, Minerva McGonagall|Walter White, Miss Honey, Yoda|Anne Sullivan, Jaime Escalante, Mr. Holland'],
-      ['Fictional Scientists','Name a scientist character from fiction!','Doc Brown, Tony Stark, Bruce Banner|Rick Sanchez, Dr. Frankenstein, Dexter|Dr. Ellie Sattler, Dr. Ian Malcolm, Dr. Beverly Crusher|Dr. Emmett Brown, Dr. Horrible, Senku Ishigami|Victor Frankenstein, Hari Seldon, Dr. Susan Calvin'],
-      ['Fictional Doctors','Name a doctor character from fiction!','Doctor Who, Dr. House, Dr. Doolittle|Dr. Watson, Dr. McCoy, Meredith Grey|Dr. Beverly Crusher, Dr. John Carter, Dr. Temperance Brennan|Dr. Kildare, Dr. Quinn, Dr. Cox|Dr. Moreau, Dr. Susan Calvin, Dr. Leonard McCoy'],
-      ['Fictional Pets','Name a fictional animal companion or pet!','Snoopy, Garfield, Scooby-Doo|Toto, Hedwig, Lassie|Gromit, Salem, Toothless|Appa, Haku, Jonesy|The Catbus, Dogmeat, Church'],
-      ['Fictional Dragons','Name a dragon character from fiction!','Toothless, Smaug, Mushu|Puff, Drogon, Falkor|Shenron, Saphira, Haku|Temeraire, Vermithrax Pejorative, Norbert|Fizban’s dragon, Glaurung, Fírnen'],
-      ['Fictional Superheroes','Name a fictional superhero!','Superman, Batman, Spider-Man|Wonder Woman, Black Panther, Captain America|Storm, Daredevil, Ms. Marvel|Blue Beetle, Moon Knight, Static|The Question, Squirrel Girl, The Shadow'],
-      ['Fictional Supervillains','Name a fictional supervillain!','Joker, Lex Luthor, Thanos|Magneto, Green Goblin, Doctor Octopus|Kingpin, Darkseid, Mystique|Mister Mxyzptlk, MODOK, Mojo|The Corinthian, Vandal Savage, Annihilus'],
-      ['Fictional Princesses','Name a princess character from fiction!','Cinderella, Ariel, Leia Organa|Moana, Tiana, Fiona|Kida, Eilonwy, Buttercup|Princess Zelda, Nausicaä, Merida|Princess Ozma, Cimorene, Mombi'],
-      ['Fictional Spies','Name a fictional spy!','James Bond, Natasha Romanoff, Ethan Hunt|Jason Bourne, Austin Powers, Kim Possible|George Smiley, Harry Palmer, Sterling Archer|Modesty Blaise, Napoleon Solo, Emma Peel|Bunny Manders, Harry Lime, Richard Hannay'],
-      ['Fictional Athletes','Name an athlete character from fiction!','Rocky Balboa, Bugs Bunny, Happy Gilmore|Mia Hamm, Daniel LaRusso, Forrest Gump|Roy Hobbs, Jackie Moon, Ricky Bobby|Dottie Hinson, Adonis Creed, Crash Davis|Rudy Ruettiger, Billy Chapel, Bobby Boucher'],
-      ['Fictional Musicians','Name a musician character from fiction!','Hannah Montana, Miguel Rivera, Kermit the Frog|Dewey Finn, Josie McCoy, Scott Pilgrim|Minnie the Moocher, Spinal Tap’s Nigel Tufnel, Johnny Rose|Hedwig, Ally Maine, Jack Malik|Rob Gordon, Salieri, Dewey Finn'],
-      ['Fictional Space Explorers','Name a character who explores space!','Luke Skywalker, Buzz Lightyear, Captain Kirk|Ellen Ripley, Han Solo, Mark Watney|Astra, Flash Gordon, Valentina Tereshkova (fictionalized)|Avasarala, Bobbie Draper, Naomi Nagata|Commander Shepard, Gully Foyle, Elma York'],
-      ['Fictional Warriors','Name a warrior character from fiction!','Wonder Woman, Mulan, Aragorn|Xena, Brienne of Tarth, Beowulf|Conan the Barbarian, San, Lagertha|Lady Eboshi, Red Sonja, Alita|Fafhrd, Cú Chulainn, Karsa Orlong'],
-      ['Fictional Ghosts','Name a ghost character from fiction!','Casper, Nearly Headless Nick, Slimer|Beetlejuice, Moaning Myrtle, Jacob Marley|The Canterville Ghost, La Llorona, The Grey Lady|Banquo, Sir Simon de Canterville, Bloody Mary|The Woman in Black, Marley, King Hamlet'],
-      ['Fictional Talking Animals','Name an animal character who talks!','Mickey Mouse, Bugs Bunny, Winnie-the-Pooh|Aslan, Puss in Boots, Paddington Bear|Mr. Toad, Stuart Little, Charlotte|Reepicheep, Fiver, Br’er Rabbit|Moomintroll, The Cheshire Cat, Ratty'],
-      ['Fictional Magical Creatures','Name a magical creature from fiction!','Unicorn, phoenix, mermaid|Centaurs, griffin, house-elf|Boggart, kelpie, niffler|Puck, selkie, domovoi|Sluagh, barghest, leshy'],
-      ['Fictional Detectives','Name a fictional detective!','Sherlock Holmes, Nancy Drew, Columbo|Hercule Poirot, Miss Marple, Jessica Fletcher|Philip Marlowe, Sam Spade, C. Auguste Dupin|Inspector Morse, Kinsey Millhone, Benoit Blanc|Lord Peter Wimsey, Phryne Fisher, Cadfael'],
-      ['Fictional Detectives: More Mysteries','Name another fictional detective!','Batman, Scooby-Doo, Inspector Gadget|Veronica Mars, Jessica Jones, Benoit Blanc|Ellery Queen, Father Brown, Cormoran Strike|Harry Bosch, Roderick Alleyn, Maigret|Kindaichi Kōsuke, Brother Cadfael, Aurelio Zen'],
-      ['Fictional Characters from Fairy Tales','Name a character from a fairy tale!','Cinderella, Little Red Riding Hood, Rumpelstiltskin|Hansel, Gretel, Puss in Boots|The Frog Prince, Bluebeard, Baba Yaga|The Snow Queen, the Firebird, Vasilisa|Koschei the Deathless, Frau Holle, the Norka'],
-      ['Fictional Characters from Myth','Name a character from a fictional retelling of myth!','Hercules, Medusa, Zeus|Percy Jackson, Hades, Athena|Circe, Anansi, Sun Wukong|Maui, Cú Chulainn, Ammit|Mishipeshu, Camahueto, Nuckelavee'],
-      ['Fictional Characters from Space','Name a character from a story set in space!','Spock, Darth Vader, Han Solo|Princess Leia, Ellen Ripley, The Doctor|Kara Thrace, Lando Calrissian, Ahsoka Tano|Murderbot, Bobbie Draper, John Crichton|Gully Foyle, Valentine Michael Smith, Jame Retief'],
-      ['Fictional Characters from the Future','Name a character from a story set in the future!','Marty McFly, Neo, WALL-E|Sarah Connor, Katniss Everdeen, Furiosa|Rick Deckard, Motoko Kusanagi, John Connor|Case, Molly Millions, Takeshi Kovacs|R. Daneel Olivaw, Murderbot, Hari Seldon'],
-      ['Fictional Characters from Underwater Stories','Name a character from an underwater story!','Nemo, Ariel, SpongeBob SquarePants|Dory, Sebastian, Aquaman|Captain Nemo, Ponyo, Luca Paguro|The Creature from the Black Lagoon, Kida, Triton|Nautilus’s Conseil, The Deep’s Garth, Namor'],
-      ['Fictional Characters from Adventure Games','Name a character from an adventure game!','Mario, Sonic, Link|Lara Croft, Samus Aran, Guybrush Threepwood|Max Caulfield, Chloe Price, Nathan Drake|Razputin Aquato, Senua, Jesse Faden|The Nameless One, April Ryan, Kate Walker'],
-      ['Fictional Characters from Classic Stories','Name a character from a classic story!','Alice, Robin Hood, Peter Pan|Dracula, Frankenstein’s monster, Oliver Twist|Don Quixote, Hester Prynne, Ebenezer Scrooge|Gregor Samsa, Dorian Gray, Captain Ahab|Bartleby, Stephen Dedalus, Orlando'],
-      ['Fictional Characters from Comedies','Name a character from a comedy!','Mr. Bean, Shrek, Homer Simpson|Ron Burgundy, Borat, Lucille Bluth|Basil Fawlty, David Brent, Elaine Benes|Niles Crane, Selina Meyer, Moira Rose|Edina Monsoon, Alan Partridge, Hyacinth Bucket'],
-      ['Fictional Characters from Horror','Name a character from a horror story!','Dracula, Frankenstein’s monster, Ghostface|Freddy Krueger, Carrie White, Norman Bates|The Xenomorph, Jack Torrance, Samara Morgan|Candyman, Pinhead, Annie Wilkes|The Tall Man, Kayako Saeki, Pazuzu']
-    ].map(([category, prompt, tierText]) => ({
-      category,
-      prompt,
-      answers: Object.fromEntries(tierText.split('|').map((group, index) => [index + 1, group.split(',').map(answer => answer.trim())]))
-    }));
+  /*
+   * Wrap the existing popup so actual answer results trigger the effects.
+   */
+  if (typeof showTierPopup === 'function') {
+    const existingShowTierPopup = showTierPopup;
 
-    const removed = QUESTIONS.filter(question => specialistCategories.has(question.category)).length;
-    const replacements = characterRows.slice(0, removed);
-    const retained = QUESTIONS.filter(question => !specialistCategories.has(question.category));
-    QUESTIONS.splice(0, QUESTIONS.length, ...retained, ...replacements);
-  })();
+    showTierPopup = function (tier, earnedPoints, depthGain) {
+      existingShowTierPopup(tier, earnedPoints, depthGain);
+      playCelebration(tier);
+    };
+  }
+
+})();
 </script>
 </body>
 </html>
 
-<script>try{}catch(e){document.body.innerHTML+='<div style="color:red;background:#ffe6e6;padding:10px;margin-top:20px;border-radius:4px;border:1px solid red;"><strong>Runtime Error:</strong> '+e.message+'</div>'}</script></body></html><script>try{}catch(e){document.body.innerHTML+='<div style="color:red;background:#ffe6e6;padding:10px;margin-top:20px;border-radius:4px;border:1px solid red;"><strong>Runtime Error:</strong> '+e.message+'</div>'}</script></body></html><script>try{}catch(e){document.body.innerHTML+='<div style="color:red;background:#ffe6e6;padding:10px;margin-top:20px;border-radius:4px;border:1px solid red;"><strong>Runtime Error:</strong> '+e.message+'</div>'}</script></body></html>
+
