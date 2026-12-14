@@ -2391,6 +2391,14 @@
       const cacheKey = `${questionObj.category}|${normalizePhrase(questionObj.prompt)}|${normalizedInput}`;
       if (aiAnswerCache.has(cacheKey)) return { ...aiAnswerCache.get(cacheKey) };
 
+      // Known answers should never be rejected or re-tiered by a flaky AI response.
+      const localResult = evaluateAnswer(questionObj, rawInput);
+      if (localResult.tier > 0) {
+        const localAnswer = { ...localResult, source: 'local' };
+        aiAnswerCache.set(cacheKey, localAnswer);
+        return { ...localAnswer };
+      }
+
       const controller = new AbortController();
       state.aiRequestController = controller;
       const timeoutId = setTimeout(() => controller.abort(), 12000);
@@ -2465,15 +2473,9 @@
           matched: tier ? String(result.matched || result.answer || rawInput.trim()) : rawInput.trim(),
           source: 'ai'
         };
-        const localResult = evaluateAnswer(questionObj, rawInput);
         if (tier > 0) {
           aiAnswerCache.set(cacheKey, aiResult);
           return { ...aiResult };
-        }
-        if (localResult.tier > 0) {
-          const localAnswer = { ...localResult, source: 'local' };
-          aiAnswerCache.set(cacheKey, localAnswer);
-          return { ...localAnswer };
         }
         const fallbackResult = await evaluateWithFallbacks(questionObj, rawInput);
         const finalResult = fallbackResult || aiResult;
@@ -3553,16 +3555,21 @@
     }
 
     function hostProcessSubmission(sub) {
+      if (!sub || typeof sub !== 'object' || typeof sub.playerId !== 'string') return;
       const p = state.players[sub.playerId];
-      if (!p || p.answered) return;
-      p.answered = true;
-      p.qPoints = sub.points;
-      p.answer = sub.answer;
-      p.tier = sub.tier;
-      p.score += sub.points;
-      p.depth += TIER_META[sub.tier].depthGain;
+      if (!p || p.role !== 'player' || p.answered) return;
 
-      if (sub.playerId === state.peer.id) {
+      const tier = Number.isInteger(sub.tier) && TIER_META[sub.tier] ? sub.tier : 0;
+      const points = tier;
+      const answer = String(sub.answer == null ? '' : sub.answer).trim().slice(0, 60) || '(No answer)';
+      p.answered = true;
+      p.qPoints = points;
+      p.answer = answer;
+      p.tier = tier;
+      p.score = (Number(p.score) || 0) + points;
+      p.depth = (Number(p.depth) || 0) + TIER_META[tier].depthGain;
+
+      if (state.peer && sub.playerId === state.peer.id) {
         state.score = p.score;
         state.totalDepth = p.depth;
         document.getElementById('hud-score').textContent = `🌊 ${state.score} pts`;
@@ -4805,7 +4812,7 @@ Constellations|Name a constellation!|orion,ursa major,cassiopeia,leo,scorpius|cy
       for (const candidate of q.answers[tier] || []) {
         const normalized = normalizePhrase(candidate);
         const shortest = Math.min(cleaned.length, normalized.length);
-        const allowed = shortest >= 9 ? 2 : shortest >= 5 ? 1 : 0;
+        const allowed = shortest >= 8 ? 2 : shortest >= 4 ? 1 : 0;
         if (allowed && Math.abs(cleaned.length - normalized.length) <= allowed && typoDistance(cleaned, normalized) <= allowed) {
           return { tier, points: tier, matched: candidate };
         }
