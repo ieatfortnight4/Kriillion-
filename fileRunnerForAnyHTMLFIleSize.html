@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>*{box-sizing:border-box}</style></head><body><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local HTML File Runner</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f7f4ed;
+      --muted: #a9a59f;
+      --line: rgba(247, 244, 237, 0.13);
+      --signal: #ff3d71;
+      --signal-dark: #dc1f54;
+      --card: #16191f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      width: 100%;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background-color: #0a0c10;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255, 61, 113, 0.16), transparent 29rem),
+        radial-gradient(circle at 94% 92%, rgba(255, 171, 64, 0.10), transparent 25rem),
+        #0a0c10;
+    }
+
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 76%);
+    }
+
+    .content-wrap { position: relative; z-index: 1; }
+
+    .brand-mark {
+      width: 2.55rem;
+      height: 2.55rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 61, 113, 0.45);
+      border-radius: 0.8rem;
+      background: rgba(255, 61, 113, 0.1);
+      color: #ff5a86;
+      box-shadow: 0 0 30px rgba(255, 61, 113, 0.2);
+    }
+
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: 1.35rem;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .file-dropzone {
+      position: relative;
+      border: 2px dashed rgba(247, 244, 237, 0.2);
+      background: #0d1015;
+      transition: border-color .18s ease, background .18s ease;
+    }
+
+    .file-dropzone:hover {
+      border-color: #ff5a86;
+      background: #11141b;
+    }
+
+    .action-button {
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      background: var(--signal);
+    }
+
+    .action-button:hover { 
+      transform: translateY(-1px);
+      background: var(--signal-dark);
+      box-shadow: 0 12px 30px rgba(255, 61, 113, 0.28);
+    }
+
+    .reveal { animation: rise .45s ease both; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mono { font-family: "Space Mono", monospace; }
+  </style>
+ </head>
+ <body>
+
+  <div class="app-shell">
+   <div class="content-wrap w-full px-4 py-7 sm:px-7 sm:py-10">
+    
+    <header class="mx-auto flex w-full max-w-2xl items-center gap-3">
+     <div class="brand-mark" aria-hidden="true">
+       <i data-lucide="terminal" width="20" height="20"></i>
+     </div>
+     <div>
+      <h1 class="m-0 font-semibold tracking-tight text-xl" style="color: rgb(247, 244, 237);">File Runner</h1>
+      <p class="mono mt-1 mb-0 text-[0.68rem] uppercase tracking-[0.16em]" style="color: rgb(255, 140, 171);">Isolated Browser Tab Launcher</p>
+     </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-2xl pb-8 pt-10 sm:pt-14">
+     <section class="mb-8 reveal">
+      <h2 class="text-lg font-medium mb-2" style="color: rgb(247, 244, 237);">Execute Web Code Legally</h2>
+      <p class="text-sm" style="color: var(--muted);">Upload locally developed payloads or custom layout configurations to safely parse and fire them inside an absolute clean window instance.</p>
+     </section>
+
+     <div class="preview-card bg-[#16191f] p-6 sm:p-8 reveal">
+       <div class="mb-6">
+         <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--muted);">Target Local Document</label>
+         
+         <div class="file-dropzone rounded-xl p-8 text-center flex flex-col items-center justify-center cursor-pointer">
+           <input type="file" id="fileInput" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer">
+           <div id="dropzoneContent" class="pointer-events-none">
+             <i data-lucide="upload-cloud" width="36" height="36" class="mx-auto mb-3 text-[#ff5a86]"></i>
+             <p class="text-sm font-medium" style="color: rgb(247, 244, 237);">Click or drag file to stage</p>
+             <p class="text-xs mt-1" style="color: var(--muted);">Accepts HTML, TXT, SVG elements</p>
+           </div>
+         </div>
+       </div>
+
+       <button onclick="runFile()" class="action-button text-white font-medium py-3.5 px-6 rounded-xl w-full flex items-center justify-center gap-2 text-sm shadow-lg">
+         <i data-lucide="external-link" width="18" height="18"></i>
+         Run in Blank Tab
+       </button>
+     </div>
+
+    </main>
+   </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    const fileInput = document.getElementById('fileInput');
+    const dropzoneContent = document.getElementById('dropzoneContent');
+
+    // Visual helper when a file is selected
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        const fileName = e.target.files[0].name;
+        dropzoneContent.innerHTML = `
+          <i data-lucide="file-code" width="36" height="36" class="mx-auto mb-3 text-[#ff5a86]"></i>
+          <p class="text-sm font-medium text-emerald-400">${fileName}</p>
+          <p class="text-xs mt-1" style="color: var(--muted);">File ready to deploy</p>
+        `;
+        lucide.createIcons();
+      }
+    });
+
+    function runFile() {
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert('Please select or upload a valid payload structure first.');
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const fileContent = e.target.result;
+            const newWindow = window.open('about:blank', '_blank');
+            
+            if (newWindow) {
+                newWindow.document.open();
+                newWindow.document.write(fileContent);
+                newWindow.document.close();
+            } else {
+                alert('Popup blocked! Please allow popups to launch the blank window engine.');
+            }
+        };
+
+        reader.readAsText(file);
+    }
+  </script>
+ </body>
+</html>
+<script>try{}catch(e){document.body.innerHTML+='<div style="color:red;background:#ffe6e6;padding:10px;margin-top:20px;border-radius:4px;border:1px solid red;"><strong>Runtime Error:</strong> '+e.message+'</div>'}</script></body></html>
